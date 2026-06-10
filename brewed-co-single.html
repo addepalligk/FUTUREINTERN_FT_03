@@ -1,0 +1,1927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO Meta -->
+  <title>Brewed & Co. — Specialty Coffee & Café | Downtown, San Francisco</title>
+  <meta name="description" content="Brewed & Co. is San Francisco's finest specialty coffee café. Award-winning single-origin espresso, artisan pastries, curated brunch menus, and private events. Open daily 7am–9pm." />
+  <meta name="keywords" content="specialty coffee San Francisco, artisan café, espresso bar, brunch café downtown, coffee shop SF, best café San Francisco" />
+  <link rel="canonical" href="https://www.brewedandco.com/" />
+  <meta name="author" content="Brewed & Co." />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:url"         content="https://www.brewedandco.com/" />
+  <meta property="og:title"       content="Brewed & Co. — Specialty Coffee & Café" />
+  <meta property="og:description" content="San Francisco's finest specialty coffee café. Award-winning espresso, artisan pastries, and curated brunch menus." />
+  <meta property="og:image"       content="https://www.brewedandco.com/images/og-cover.jpg" />
+  <meta property="og:locale"      content="en_US" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:site"        content="@brewedandco" />
+  <meta name="twitter:title"       content="Brewed & Co. — Specialty Coffee & Café" />
+  <meta name="twitter:description" content="San Francisco's finest specialty coffee café." />
+  <meta name="twitter:image"       content="https://www.brewedandco.com/images/og-cover.jpg" />
+
+  <!-- Favicon (inline SVG favicon) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>☕</text></svg>" />
+
+  <!-- Schema.org Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CafeOrCoffeeShop",
+    "name": "Brewed & Co.",
+    "description": "Specialty coffee café in downtown San Francisco offering single-origin espresso, artisan pastries, and brunch menus.",
+    "url": "https://www.brewedandco.com",
+    "telephone": "+1-415-555-0192",
+    "email": "hello@brewedandco.com",
+    "priceRange": "$$",
+    "currenciesAccepted": "USD",
+    "paymentAccepted": "Cash, Credit Card",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "420 Valencia Street",
+      "addressLocality": "San Francisco",
+      "addressRegion": "CA",
+      "postalCode": "94103",
+      "addressCountry": "US"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 37.7649,
+      "longitude": -122.4215
+    },
+    "openingHoursSpecification": [
+      {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"07:00","closes":"21:00"},
+      {"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"08:00","closes":"22:00"},
+      {"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"08:00","closes":"20:00"}
+    ],
+    "servesCuisine": ["Coffee", "Brunch", "Pastries"],
+    "menu": "https://www.brewedandco.com/#menu",
+    "hasMap": "https://maps.google.com/?q=420+Valencia+Street+San+Francisco",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.9",
+      "reviewCount": "847",
+      "bestRating": "5"
+    },
+    "sameAs": [
+      "https://www.instagram.com/brewedandco",
+      "https://www.facebook.com/brewedandco",
+      "https://twitter.com/brewedandco"
+    ]
+  }
+  </script>
+
+  <!-- Breadcrumb Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type":"ListItem","position":1,"name":"Home","item":"https://www.brewedandco.com/"},
+      {"@type":"ListItem","position":2,"name":"Menu","item":"https://www.brewedandco.com/#menu"},
+      {"@type":"ListItem","position":3,"name":"Contact","item":"https://www.brewedandco.com/#contact"}
+    ]
+  }
+  </script>
+
+  <!-- Styles -->
+  <!-- All styles inlined — single-file build -->
+  <style>
+/* ============================================
+   BREWED & CO. — Design System
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap');
+
+/* ── Tokens ── */
+:root {
+  --ink:       #1a1410;
+  --espresso:  #3b2012;
+  --caramel:   #c8833a;
+  --cream:     #f5ede0;
+  --foam:      #faf6f0;
+  --slate:     #6b6057;
+  --rule:      #e2d5c5;
+
+  --display:   'Cormorant Garamond', Georgia, serif;
+  --body:      'DM Sans', system-ui, sans-serif;
+  --mono:      'Space Mono', monospace;
+
+  --r-sm:  0.375rem;
+  --r-md:  0.75rem;
+  --r-lg:  1.5rem;
+  --r-full:9999px;
+
+  --shadow-card: 0 2px 20px rgba(59,32,18,.08);
+  --shadow-lift: 0 8px 40px rgba(59,32,18,.14);
+
+  --transition: 0.28s cubic-bezier(.4,0,.2,1);
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--body);
+  background: var(--foam);
+  color: var(--ink);
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+button { cursor: pointer; font-family: inherit; }
+
+/* ── Accessibility ── */
+:focus-visible { outline: 2.5px solid var(--caramel); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+
+/* ── Type Scale ── */
+h1,h2,h3,h4,h5 { font-family: var(--display); line-height: 1.15; font-weight: 500; }
+h1 { font-size: clamp(2.6rem, 6vw, 5rem); }
+h2 { font-size: clamp(2rem, 4vw, 3.2rem); }
+h3 { font-size: clamp(1.3rem, 2.5vw, 1.8rem); }
+h4 { font-size: 1.2rem; }
+p  { max-width: 68ch; }
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: .7rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--caramel);
+  display: block;
+  margin-bottom: .75rem;
+}
+
+/* ── Layout ── */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+.section    { padding: 6rem 0; }
+.section--dark { background: var(--espresso); color: var(--cream); }
+.section--cream{ background: var(--cream); }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+.grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; }
+.grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.5rem; }
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .85rem 2rem;
+  border-radius: var(--r-full);
+  font-size: .9rem; font-weight: 500; font-family: var(--body);
+  border: 1.5px solid transparent;
+  transition: all var(--transition);
+}
+.btn-primary {
+  background: var(--caramel); color: #fff; border-color: var(--caramel);
+}
+.btn-primary:hover { background: var(--espresso); border-color: var(--espresso); transform: translateY(-1px); box-shadow: var(--shadow-lift); }
+.btn-outline {
+  background: transparent; color: var(--cream); border-color: var(--cream);
+}
+.btn-outline:hover { background: var(--cream); color: var(--espresso); }
+.btn-dark { background: var(--espresso); color: var(--cream); border-color: var(--espresso); }
+.btn-dark:hover { background: var(--caramel); border-color: var(--caramel); }
+
+/* ── Card ── */
+.card {
+  background: #fff;
+  border-radius: var(--r-lg);
+  padding: 2rem;
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
+
+/* ── Divider ── */
+hr.divider { border: none; height: 1px; background: var(--rule); margin: 4rem 0; }
+
+/* ─────────────────────────────────────────
+   NAV
+───────────────────────────────────────── */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  padding: 1rem 0;
+  transition: background var(--transition), padding var(--transition), box-shadow var(--transition);
+}
+.nav.scrolled {
+  background: rgba(250,246,240,.96);
+  backdrop-filter: blur(12px);
+  padding: .6rem 0;
+  box-shadow: 0 1px 20px rgba(59,32,18,.08);
+}
+.nav__inner {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav__logo {
+  font-family: var(--display);
+  font-size: 1.6rem;
+  font-style: italic;
+  color: var(--espresso);
+  letter-spacing: -.01em;
+}
+.nav__logo span { color: var(--caramel); }
+.nav__links {
+  display: flex; align-items: center; gap: 2.2rem;
+}
+.nav__links a {
+  font-size: .88rem;
+  font-weight: 500;
+  color: var(--ink);
+  position: relative;
+  transition: color var(--transition);
+}
+.nav__links a::after {
+  content: '';
+  position: absolute; bottom: -3px; left: 0; right: 0;
+  height: 1.5px;
+  background: var(--caramel);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--transition);
+}
+.nav__links a:hover { color: var(--caramel); }
+.nav__links a:hover::after { transform: scaleX(1); transform-origin: left; }
+.nav__cta { margin-left: 1rem; }
+.nav__hamburger {
+  display: none;
+  flex-direction: column; gap: 5px;
+  background: none; border: none; padding: .5rem;
+}
+.nav__hamburger span {
+  display: block; width: 24px; height: 2px;
+  background: var(--ink);
+  transition: all var(--transition);
+}
+.nav__hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+.nav__hamburger.open span:nth-child(2) { opacity: 0; }
+.nav__hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+
+/* ─────────────────────────────────────────
+   HERO
+───────────────────────────────────────── */
+.hero {
+  min-height: 100vh;
+  background: var(--espresso);
+  color: var(--cream);
+  display: flex; align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 8rem 0 4rem;
+}
+.hero__bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 50%, rgba(200,131,58,.18) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 80% at 10% 80%, rgba(200,131,58,.1) 0%, transparent 50%);
+}
+.hero__grain {
+  position: absolute; inset: 0; opacity: .03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px;
+}
+.hero__content {
+  position: relative; z-index: 1;
+  max-width: 680px;
+}
+.hero__tagline {
+  font-family: var(--mono);
+  font-size: .72rem;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  color: var(--caramel);
+  display: flex; align-items: center; gap: .75rem;
+  margin-bottom: 1.5rem;
+  opacity: 0; animation: fadeUp .7s .2s forwards;
+}
+.hero__tagline::before {
+  content: '';
+  display: block; width: 40px; height: 1px;
+  background: var(--caramel);
+}
+.hero h1 {
+  color: var(--foam);
+  margin-bottom: 1.5rem;
+  opacity: 0; animation: fadeUp .7s .4s forwards;
+}
+.hero h1 em {
+  display: block;
+  font-style: italic;
+  color: var(--caramel);
+}
+.hero p {
+  color: rgba(245,237,224,.75);
+  font-size: 1.1rem;
+  margin-bottom: 2.5rem;
+  opacity: 0; animation: fadeUp .7s .6s forwards;
+}
+.hero__actions {
+  display: flex; gap: 1rem; flex-wrap: wrap;
+  opacity: 0; animation: fadeUp .7s .8s forwards;
+}
+.hero__media {
+  position: absolute; right: 0; top: 0; bottom: 0;
+  width: 48%;
+  overflow: hidden;
+}
+.hero__media img {
+  width: 100%; height: 100%; object-fit: cover;
+  opacity: .22;
+  mix-blend-mode: luminosity;
+}
+.hero__scroll {
+  position: absolute; bottom: 2.5rem; left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: .5rem;
+  color: rgba(245,237,224,.4);
+  font-family: var(--mono); font-size: .65rem;
+  letter-spacing: .15em;
+  animation: float 2.5s ease-in-out infinite;
+}
+.hero__scroll svg { width: 20px; }
+.hero__stats {
+  position: relative; z-index: 1;
+  display: flex; gap: 3rem;
+  margin-top: 4rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid rgba(245,237,224,.12);
+  opacity: 0; animation: fadeUp .7s 1s forwards;
+}
+.hero__stat-num {
+  font-family: var(--display);
+  font-size: 2.4rem;
+  color: var(--caramel);
+  display: block;
+}
+.hero__stat-label {
+  font-size: .82rem;
+  color: rgba(245,237,224,.55);
+  font-family: var(--mono);
+  letter-spacing: .08em;
+}
+
+/* ─────────────────────────────────────────
+   ABOUT STRIP
+───────────────────────────────────────── */
+.about-strip {
+  background: var(--cream);
+  padding: 5rem 0;
+}
+.about-strip__inner {
+  display: flex; gap: 4rem; align-items: center;
+}
+.about-strip__image {
+  flex: 0 0 420px;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lift);
+  aspect-ratio: 4/5;
+  position: relative;
+}
+.about-strip__image img { width:100%; height:100%; object-fit:cover; }
+.about-strip__badge {
+  position: absolute; bottom: 1.5rem; left: 1.5rem;
+  background: var(--espresso);
+  color: var(--cream);
+  padding: 1rem 1.5rem;
+  border-radius: var(--r-md);
+  font-family: var(--display);
+}
+.about-strip__badge strong { display: block; font-size: 2rem; color: var(--caramel); }
+.about-strip__badge span  { font-size: .85rem; opacity: .7; }
+.about-strip__text h2 { margin-bottom: 1.25rem; color: var(--espresso); }
+.about-strip__text p  { color: var(--slate); margin-bottom: 1.25rem; }
+.about-strip__values  { display: flex; gap: 1rem; flex-wrap: wrap; margin: 1.75rem 0; }
+.about-strip__value {
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-full);
+  padding: .4rem 1rem;
+  font-size: .82rem;
+  font-family: var(--mono);
+  color: var(--espresso);
+}
+
+/* ─────────────────────────────────────────
+   SERVICES
+───────────────────────────────────────── */
+.services__header {
+  text-align: center;
+  max-width: 540px;
+  margin: 0 auto 3.5rem;
+}
+.services__header h2 { color: var(--espresso); margin-bottom: 1rem; }
+.services__header p  { color: var(--slate); margin: 0 auto; }
+
+.service-card {
+  background: #fff;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lift); }
+.service-card__img  { aspect-ratio: 4/3; overflow: hidden; }
+.service-card__img img { width:100%; height:100%; object-fit:cover; transition: transform .5s; }
+.service-card:hover .service-card__img img { transform: scale(1.04); }
+.service-card__body { padding: 1.75rem; }
+.service-card__body h3 { font-size: 1.4rem; margin-bottom: .5rem; color: var(--espresso); }
+.service-card__body p  { font-size: .9rem; color: var(--slate); }
+.service-card__price {
+  display: inline-block;
+  margin-top: 1rem;
+  font-family: var(--mono);
+  font-size: .8rem;
+  color: var(--caramel);
+  letter-spacing: .05em;
+}
+
+/* ─────────────────────────────────────────
+   MARQUEE / FEATURE STRIP
+───────────────────────────────────────── */
+.marquee-strip {
+  background: var(--caramel);
+  padding: 1rem 0;
+  overflow: hidden;
+  position: relative;
+}
+.marquee-track {
+  display: flex; gap: 3rem; width: max-content;
+  animation: marquee 22s linear infinite;
+}
+.marquee-item {
+  display: flex; align-items: center; gap: .75rem;
+  font-family: var(--mono); font-size: .75rem;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: #fff; white-space: nowrap;
+}
+.marquee-item svg { width: 16px; opacity: .6; }
+
+/* ─────────────────────────────────────────
+   GALLERY
+───────────────────────────────────────── */
+.gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, 240px);
+  gap: 1rem;
+}
+.gallery__item {
+  border-radius: var(--r-md);
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+}
+.gallery__item:first-child  { grid-row: 1/3; grid-column: 1/2; }
+.gallery__item:nth-child(4) { grid-column: 3/5; }
+.gallery__item img { width:100%; height:100%; object-fit:cover; transition: transform .5s; }
+.gallery__item:hover img { transform: scale(1.06); }
+.gallery__item::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: rgba(59,32,18,.35);
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+.gallery__item:hover::after { opacity: 1; }
+
+/* Lightbox */
+.lightbox {
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(26,20,16,.92);
+  backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity var(--transition);
+}
+.lightbox.open { opacity: 1; pointer-events: all; }
+.lightbox img { max-width: 88vw; max-height: 88vh; border-radius: var(--r-md); box-shadow: var(--shadow-lift); }
+.lightbox__close {
+  position: absolute; top: 1.5rem; right: 1.5rem;
+  background: rgba(245,237,224,.1); border: none; border-radius: var(--r-full);
+  width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--cream); font-size: 1.4rem;
+  transition: background var(--transition);
+}
+.lightbox__close:hover { background: rgba(245,237,224,.2); }
+
+/* ─────────────────────────────────────────
+   TESTIMONIALS
+───────────────────────────────────────── */
+.testimonials { background: var(--espresso); }
+.testimonials__header { text-align: center; margin-bottom: 3.5rem; }
+.testimonials__header h2 { color: var(--foam); }
+.testimonials__header p  { color: rgba(245,237,224,.6); margin: .75rem auto 0; }
+.testimonial-card {
+  background: rgba(245,237,224,.06);
+  border: 1px solid rgba(245,237,224,.1);
+  border-radius: var(--r-lg);
+  padding: 2.25rem;
+  transition: background var(--transition), border-color var(--transition);
+}
+.testimonial-card:hover {
+  background: rgba(245,237,224,.1);
+  border-color: rgba(200,131,58,.3);
+}
+.testimonial-card__stars { color: var(--caramel); font-size: 1.1rem; margin-bottom: 1.25rem; }
+.testimonial-card__text {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--foam);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+.testimonial-card__author {
+  display: flex; align-items: center; gap: .9rem;
+}
+.testimonial-card__avatar {
+  width: 44px; height: 44px;
+  border-radius: var(--r-full);
+  overflow: hidden;
+  border: 2px solid var(--caramel);
+  flex-shrink: 0;
+}
+.testimonial-card__avatar img { width:100%; height:100%; object-fit:cover; }
+.testimonial-card__name { color: var(--cream); font-weight: 500; font-size: .9rem; }
+.testimonial-card__role { color: rgba(245,237,224,.45); font-size: .78rem; font-family: var(--mono); }
+
+/* ─────────────────────────────────────────
+   MENU / PRICING
+───────────────────────────────────────── */
+.menu-tabs {
+  display: flex; justify-content: center; gap: .5rem;
+  flex-wrap: wrap;
+  margin-bottom: 3rem;
+}
+.menu-tab {
+  padding: .55rem 1.4rem;
+  border-radius: var(--r-full);
+  border: 1.5px solid var(--rule);
+  background: transparent;
+  font-size: .85rem; font-weight: 500;
+  color: var(--slate);
+  transition: all var(--transition);
+}
+.menu-tab.active, .menu-tab:hover {
+  background: var(--espresso); color: var(--cream); border-color: var(--espresso);
+}
+.menu-panel { display: none; }
+.menu-panel.active { display: block; }
+.menu-item {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.menu-item:last-child { border-bottom: none; }
+.menu-item__name { font-family: var(--display); font-size: 1.15rem; color: var(--espresso); margin-bottom: .25rem; }
+.menu-item__desc { font-size: .85rem; color: var(--slate); }
+.menu-item__price { font-family: var(--mono); font-size: .9rem; color: var(--caramel); white-space: nowrap; font-weight: 700; padding-top: .2rem; }
+
+/* ─────────────────────────────────────────
+   BLOG
+───────────────────────────────────────── */
+.blog-card {
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: #fff;
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.blog-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lift); }
+.blog-card__img { aspect-ratio: 16/10; overflow: hidden; }
+.blog-card__img img { width:100%; height:100%; object-fit:cover; transition: transform .5s; }
+.blog-card:hover .blog-card__img img { transform: scale(1.05); }
+.blog-card__body { padding: 1.75rem; }
+.blog-card__tag {
+  font-family: var(--mono); font-size: .7rem;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--caramel); margin-bottom: .75rem; display: block;
+}
+.blog-card__title { font-family: var(--display); font-size: 1.35rem; color: var(--espresso); margin-bottom: .5rem; }
+.blog-card__excerpt { font-size: .88rem; color: var(--slate); margin-bottom: 1.25rem; }
+.blog-card__meta { font-family: var(--mono); font-size: .72rem; color: var(--slate); opacity: .7; }
+
+/* ─────────────────────────────────────────
+   FAQ
+───────────────────────────────────────── */
+.faq-item {
+  border-bottom: 1px solid var(--rule);
+}
+.faq-question {
+  width: 100%; background: none; border: none;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.5rem 0;
+  font-family: var(--display);
+  font-size: 1.2rem;
+  color: var(--espresso);
+  text-align: left;
+  gap: 1rem;
+  transition: color var(--transition);
+}
+.faq-question:hover { color: var(--caramel); }
+.faq-icon {
+  flex-shrink: 0;
+  width: 28px; height: 28px;
+  border-radius: var(--r-full);
+  border: 1.5px solid var(--rule);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+  color: var(--caramel);
+  transition: transform var(--transition), background var(--transition);
+}
+.faq-item.open .faq-icon { transform: rotate(45deg); background: var(--caramel); color: #fff; border-color: var(--caramel); }
+.faq-answer {
+  max-height: 0; overflow: hidden;
+  transition: max-height .4s cubic-bezier(.4,0,.2,1), padding var(--transition);
+}
+.faq-item.open .faq-answer { max-height: 300px; }
+.faq-answer p {
+  padding-bottom: 1.5rem;
+  font-size: .93rem;
+  color: var(--slate);
+  line-height: 1.75;
+}
+
+/* ─────────────────────────────────────────
+   CONTACT
+───────────────────────────────────────── */
+.contact-wrapper {
+  display: grid; grid-template-columns: 1fr 1.4fr; gap: 4rem; align-items: start;
+}
+.contact-info h2 { color: var(--espresso); margin-bottom: 1rem; }
+.contact-info p  { color: var(--slate); margin-bottom: 2rem; }
+.contact-detail {
+  display: flex; align-items: flex-start; gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.contact-detail__icon {
+  width: 44px; height: 44px; border-radius: var(--r-md);
+  background: var(--cream);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; flex-shrink: 0;
+}
+.contact-detail__text strong { display: block; font-size: .85rem; color: var(--espresso); margin-bottom: .2rem; }
+.contact-detail__text span   { font-size: .88rem; color: var(--slate); }
+.hours-table { width: 100%; border-collapse: collapse; margin-top: 1.5rem; }
+.hours-table td { padding: .5rem 0; font-size: .88rem; color: var(--slate); }
+.hours-table td:last-child { text-align: right; font-family: var(--mono); color: var(--espresso); }
+.hours-table tr:not(:last-child) td { border-bottom: 1px solid var(--rule); }
+
+.contact-form {
+  background: #fff;
+  border-radius: var(--r-lg);
+  padding: 2.5rem;
+  box-shadow: var(--shadow-card);
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-group { margin-bottom: 1.25rem; }
+.form-group label { display: block; font-size: .82rem; font-weight: 500; margin-bottom: .45rem; color: var(--espresso); }
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%; padding: .8rem 1rem;
+  border: 1.5px solid var(--rule);
+  border-radius: var(--r-md);
+  font-family: var(--body); font-size: .9rem;
+  background: var(--foam); color: var(--ink);
+  transition: border-color var(--transition), box-shadow var(--transition);
+  appearance: none;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  outline: none; border-color: var(--caramel);
+  box-shadow: 0 0 0 3px rgba(200,131,58,.15);
+}
+.form-group textarea { resize: vertical; min-height: 120px; }
+.form-success {
+  display: none;
+  text-align: center; padding: 2rem;
+  color: var(--espresso);
+}
+.form-success svg { color: var(--caramel); margin: 0 auto 1rem; }
+
+/* ── Map ── */
+.map-container {
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  height: 400px;
+  box-shadow: var(--shadow-card);
+  margin-top: 3rem;
+}
+.map-container iframe { width:100%; height:100%; border:0; }
+
+/* ─────────────────────────────────────────
+   NEWSLETTER
+───────────────────────────────────────── */
+.newsletter {
+  background: var(--cream);
+  padding: 4.5rem 0;
+  text-align: center;
+}
+.newsletter h2 { color: var(--espresso); margin-bottom: .75rem; }
+.newsletter p  { color: var(--slate); margin: 0 auto 2rem; }
+.newsletter__form {
+  display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap;
+  max-width: 480px; margin: 0 auto;
+}
+.newsletter__form input {
+  flex: 1; min-width: 200px;
+  padding: .85rem 1.25rem;
+  border: 1.5px solid var(--rule);
+  border-radius: var(--r-full);
+  font-family: var(--body); font-size: .9rem;
+  background: #fff; color: var(--ink);
+  transition: border-color var(--transition);
+}
+.newsletter__form input:focus { outline: none; border-color: var(--caramel); }
+
+/* ─────────────────────────────────────────
+   FOOTER
+───────────────────────────────────────── */
+.footer { background: var(--ink); color: rgba(245,237,224,.6); padding: 4rem 0 2rem; }
+.footer__grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+.footer__brand .nav__logo { font-size: 1.8rem; color: var(--cream); display: block; margin-bottom: 1rem; }
+.footer__brand p { font-size: .88rem; line-height: 1.7; max-width: 28ch; }
+.footer h5 { color: var(--cream); font-family: var(--body); font-size: .82rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 1.25rem; }
+.footer ul li { margin-bottom: .6rem; }
+.footer ul li a { font-size: .88rem; transition: color var(--transition); }
+.footer ul li a:hover { color: var(--caramel); }
+.footer__social { display: flex; gap: .75rem; margin-top: 1.25rem; }
+.footer__social a {
+  width: 38px; height: 38px;
+  border-radius: var(--r-full);
+  border: 1px solid rgba(245,237,224,.15);
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(245,237,224,.5); font-size: .9rem;
+  transition: all var(--transition);
+}
+.footer__social a:hover { border-color: var(--caramel); color: var(--caramel); background: rgba(200,131,58,.1); }
+.footer__bottom {
+  border-top: 1px solid rgba(245,237,224,.08);
+  padding-top: 1.5rem;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 1rem;
+  font-size: .8rem;
+}
+.footer__bottom a { transition: color var(--transition); }
+.footer__bottom a:hover { color: var(--caramel); }
+
+/* ─────────────────────────────────────────
+   FLOATING CTA
+───────────────────────────────────────── */
+.float-ctas {
+  position: fixed; right: 1.5rem; bottom: 2rem; z-index: 900;
+  display: flex; flex-direction: column; gap: .75rem; align-items: flex-end;
+}
+.float-btn {
+  display: flex; align-items: center; gap: .6rem;
+  padding: .7rem 1.1rem;
+  border-radius: var(--r-full);
+  font-size: .82rem; font-weight: 500;
+  box-shadow: var(--shadow-lift);
+  transition: transform var(--transition), box-shadow var(--transition);
+  border: none;
+  white-space: nowrap;
+}
+.float-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,0,0,.2); }
+.float-btn--whatsapp { background: #25d366; color: #fff; }
+.float-btn--call     { background: var(--espresso); color: var(--cream); }
+.float-btn span.hide { display: none; }
+
+/* ─────────────────────────────────────────
+   ANIMATIONS
+───────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity:0; transform: translateY(24px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+@keyframes float {
+  0%,100% { transform: translateX(-50%) translateY(0); }
+  50%     { transform: translateX(-50%) translateY(8px); }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.reveal {
+  opacity: 0; transform: translateY(30px);
+  transition: opacity .65s cubic-bezier(.4,0,.2,1), transform .65s cubic-bezier(.4,0,.2,1);
+}
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ─────────────────────────────────────────
+   RESPONSIVE
+───────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .footer__grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .gallery__grid { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 200px); }
+  .gallery__item:nth-child(4) { grid-column: auto; }
+}
+@media (max-width: 768px) {
+  h1 { font-size: 2.4rem; }
+  h2 { font-size: 1.9rem; }
+  .section { padding: 4rem 0; }
+  .nav__links, .nav__cta { display: none; }
+  .nav__hamburger { display: flex; }
+  .nav__mobile {
+    display: none;
+    position: fixed; inset: 0;
+    background: var(--foam);
+    z-index: 999;
+    padding: 5rem 2rem 2rem;
+    flex-direction: column;
+  }
+  .nav__mobile.open { display: flex; }
+  .nav__mobile a {
+    font-size: 1.8rem; font-family: var(--display);
+    padding: .75rem 0; border-bottom: 1px solid var(--rule);
+    color: var(--espresso);
+  }
+  .hero { padding: 6rem 0 3rem; }
+  .hero__media { display: none; }
+  .hero__stats { gap: 1.5rem; flex-wrap: wrap; }
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .about-strip__inner { flex-direction: column; }
+  .about-strip__image { flex: none; width: 100%; max-height: 320px; }
+  .contact-wrapper { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .gallery__grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+  }
+  .gallery__item:first-child { grid-row: auto; grid-column: auto; }
+  .gallery__item:nth-child(4){ grid-column: auto; }
+  .footer__grid { grid-template-columns: 1fr; }
+  .float-btn span:not(.float-icon) { display: none; }
+  .float-btn { padding: .9rem; border-radius: var(--r-full); width: 52px; height: 52px; justify-content: center; }
+}
+  </style>
+</head>
+
+</head>
+
+<body>
+
+  <!-- ─── NAVIGATION ─── -->
+  <header role="banner">
+    <nav class="nav" aria-label="Main navigation">
+      <div class="container nav__inner">
+        <a href="#home" class="nav__logo" aria-label="Brewed &amp; Co. — Home">
+          Brewed <span>&amp;</span> Co.
+        </a>
+
+        <ul class="nav__links" role="list">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#blog">Blog</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+
+        <a href="#contact" class="btn btn-primary nav__cta">Reserve a Table</a>
+
+        <button class="nav__hamburger" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <nav class="nav__mobile" aria-label="Mobile navigation">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#menu">Menu &amp; Pricing</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#blog">Blog</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact &amp; Reserve</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ─── HERO ─── -->
+    <section id="home" class="hero" aria-labelledby="hero-heading">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="hero__grain" aria-hidden="true"></div>
+
+      <!-- Background coffee image -->
+      <div class="hero__media" aria-hidden="true">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1200&q=80"
+             alt="" width="800" height="1100" loading="eager" />
+      </div>
+
+      <div class="container">
+        <div class="hero__content">
+          <span class="hero__tagline">
+            Specialty Coffee · San Francisco
+          </span>
+
+          <h1 id="hero-heading">
+            Where every cup<br />
+            <em>tells a story.</em>
+          </h1>
+
+          <p>
+            Single-origin beans, meticulously sourced from small farms across
+            Ethiopia, Colombia, and Guatemala — roasted in-house and pulled to
+            perfection by our baristas.
+          </p>
+
+          <div class="hero__actions">
+            <a href="#menu" class="btn btn-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+              View Menu
+            </a>
+            <a href="#contact" class="btn btn-outline">Reserve a Table</a>
+          </div>
+
+          <div class="hero__stats" role="list" aria-label="Business highlights">
+            <div role="listitem">
+              <span class="hero__stat-num" data-count="2400" data-suffix="+">0+</span>
+              <span class="hero__stat-label">Cups weekly</span>
+            </div>
+            <div role="listitem">
+              <span class="hero__stat-num" data-count="847" data-suffix="">0</span>
+              <span class="hero__stat-label">5-star reviews</span>
+            </div>
+            <div role="listitem">
+              <span class="hero__stat-num" data-count="12">0</span>
+              <span class="hero__stat-label">Years roasting</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__scroll" aria-hidden="true">
+        <span>scroll</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 5v14m-6-6l6 6 6-6"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ─── MARQUEE STRIP ─── -->
+    <div class="marquee-strip" aria-hidden="true">
+      <div class="marquee-track">
+        <!-- Repeated twice for seamless loop -->
+        <span class="marquee-item"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/></svg> Award-Winning Espresso</span>
+        <span class="marquee-item"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/></svg> Single-Origin Roasts</span>
+        <span class="marquee-item"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/></svg> Artisan Pastries Daily</span>
+        <span class="marquee-item"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/></svg> Curated Brunch Menu</span>
+        <span class="marquee-item"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/></svg> Private Events &amp; Tastings</span>
+        <span class="marquee-item"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/></svg> Sustainable Sourcing</span>
+        <span class="marquee-item"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/></svg> Award-Winning Espresso</span>
+        <span class="marquee-item"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/></svg> Single-Origin Roasts</span>
+        <span class="marquee-item"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/></svg> Artisan Pastries Daily</span>
+        <span class="marquee-item"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/></svg> Curated Brunch Menu</span>
+        <span class="marquee-item"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/></svg> Private Events &amp; Tastings</span>
+        <span class="marquee-item"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/></svg> Sustainable Sourcing</span>
+      </div>
+    </div>
+
+    <!-- ─── ABOUT ─── -->
+    <section id="about" class="about-strip" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="about-strip__inner">
+          <div class="about-strip__image reveal">
+            <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=600&q=80"
+                 alt="Barista at Brewed & Co. carefully crafting latte art"
+                 width="420" height="525" loading="lazy" />
+            <div class="about-strip__badge" aria-label="12 years of excellence">
+              <strong>12</strong>
+              <span>Years of Excellence</span>
+            </div>
+          </div>
+
+          <div class="about-strip__text reveal">
+            <span class="eyebrow">Our Story</span>
+            <h2 id="about-heading">More than coffee.<br/>A community cup.</h2>
+            <p>
+              Founded in 2012 by husband-and-wife team Marco and Elena Rossi,
+              Brewed &amp; Co. began as a single espresso cart on Valencia Street.
+              Today we're a full-service specialty café — but our obsession with
+              flavour, sourcing, and warmth hasn't changed one bit.
+            </p>
+            <p>
+              We work directly with farming cooperatives in Ethiopia's Yirgacheffe
+              region, Huila, Colombia, and Antigua, Guatemala — paying fair prices
+              so small farmers can invest in their land and their families.
+            </p>
+
+            <div class="about-strip__values" role="list" aria-label="Our values">
+              <span class="about-strip__value" role="listitem">☕ Direct Trade</span>
+              <span class="about-strip__value" role="listitem">🌱 Compostable Packaging</span>
+              <span class="about-strip__value" role="listitem">♻️ Zero Waste Kitchen</span>
+              <span class="about-strip__value" role="listitem">🤝 Living Wages</span>
+            </div>
+
+            <a href="#services" class="btn btn-dark">Explore Our Services</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── SERVICES ─── -->
+    <section id="services" class="section" aria-labelledby="services-heading">
+      <div class="container">
+        <header class="services__header reveal">
+          <span class="eyebrow">What we offer</span>
+          <h2 id="services-heading">Crafted with intention,<br/>served with care.</h2>
+          <p>From your morning flat white to a curated evening tasting, we've designed every experience around the ritual of great coffee.</p>
+        </header>
+
+        <div class="grid-3">
+          <article class="service-card reveal" aria-label="Espresso Bar service">
+            <div class="service-card__img">
+              <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500&q=80"
+                   alt="Freshly pulled double espresso with golden crema"
+                   width="400" height="300" loading="lazy" />
+            </div>
+            <div class="service-card__body">
+              <h3>Espresso Bar</h3>
+              <p>Our flagship bar. Three La Marzocco Linea PBs, calibrated daily, pulling our signature house blend alongside rotating single-origin shots.</p>
+              <span class="service-card__price">from $4.50</span>
+            </div>
+          </article>
+
+          <article class="service-card reveal" aria-label="Brunch & All-Day Dining service">
+            <div class="service-card__img">
+              <img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?w=500&q=80"
+                   alt="Colourful brunch spread with avocado toast and poached eggs"
+                   width="400" height="300" loading="lazy" />
+            </div>
+            <div class="service-card__body">
+              <h3>Brunch &amp; All-Day Dining</h3>
+              <p>Seasonal menus built around local California produce. Think ricotta hotcakes, avocado toast with house-pickled onions, and soft scrambles.</p>
+              <span class="service-card__price">from $12</span>
+            </div>
+          </article>
+
+          <article class="service-card reveal" aria-label="Artisan Pastries service">
+            <div class="service-card__img">
+              <img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=500&q=80"
+                   alt="Golden croissants and pastries fresh from the Brewed & Co. oven"
+                   width="400" height="300" loading="lazy" />
+            </div>
+            <div class="service-card__body">
+              <h3>Artisan Pastries</h3>
+              <p>Baked fresh each morning. Our laminated croissants take 72 hours to make — and about 72 seconds to eat. Gluten-free options available.</p>
+              <span class="service-card__price">from $4</span>
+            </div>
+          </article>
+
+          <article class="service-card reveal" aria-label="Coffee Tastings & Classes service">
+            <div class="service-card__img">
+              <img src="https://images.unsplash.com/photo-1459755486867-b55449bb39ff?w=500&q=80"
+                   alt="Coffee cupping session with multiple brew samples in small cups"
+                   width="400" height="300" loading="lazy" />
+            </div>
+            <div class="service-card__body">
+              <h3>Tasting &amp; Cupping Classes</h3>
+              <p>Join our resident roaster for a 90-minute sensory exploration of five origins. Learn to taste altitude, process, and terroir in every sip.</p>
+              <span class="service-card__price">$55 per person</span>
+            </div>
+          </article>
+
+          <article class="service-card reveal" aria-label="Private Events & Buy-Outs service">
+            <div class="service-card__img">
+              <img src="https://images.unsplash.com/photo-1543007630-9710e4a00a20?w=500&q=80"
+                   alt="Intimate private dining setup inside Brewed & Co. café with warm lighting"
+                   width="400" height="300" loading="lazy" />
+            </div>
+            <div class="service-card__body">
+              <h3>Private Events</h3>
+              <p>Buy out our back room for up to 30 guests. Corporate breakfast meetings, milestone celebrations, coffee engagement parties — we do it all.</p>
+              <span class="service-card__price">from $350 buy-out</span>
+            </div>
+          </article>
+
+          <article class="service-card reveal" aria-label="Retail Beans & Merchandise service">
+            <div class="service-card__img">
+              <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=500&q=80"
+                   alt="Bags of Brewed & Co. house roasted coffee beans on retail shelf"
+                   width="400" height="300" loading="lazy" />
+            </div>
+            <div class="service-card__body">
+              <h3>Retail Beans &amp; Merch</h3>
+              <p>Take the taste home. Our beans are roasted every Tuesday and Friday; subscriptions available with 10% off for members.</p>
+              <span class="service-card__price">from $18 / 250g</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── GALLERY ─── -->
+    <section id="gallery" class="section section--cream" aria-labelledby="gallery-heading">
+      <div class="container">
+        <header class="services__header reveal" style="margin-bottom:2.5rem;">
+          <span class="eyebrow">Photo Gallery</span>
+          <h2 id="gallery-heading">A look inside<br/>Brewed &amp; Co.</h2>
+        </header>
+
+        <div class="gallery__grid" role="list" aria-label="Photo gallery">
+          <div class="gallery__item reveal" role="listitem" tabindex="0" aria-label="View larger: café interior ambiance">
+            <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=600&q=80"
+                 alt="Warm, inviting interior of Brewed & Co. with exposed brick and pendant lights"
+                 width="600" height="800" loading="lazy" />
+          </div>
+          <div class="gallery__item reveal" role="listitem" tabindex="0" aria-label="View larger: latte art">
+            <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=400&q=80"
+                 alt="Barista pouring intricate rosette latte art into ceramic cup"
+                 width="400" height="240" loading="lazy" />
+          </div>
+          <div class="gallery__item reveal" role="listitem" tabindex="0" aria-label="View larger: brunch plate">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&q=80"
+                 alt="Beautifully plated avocado toast brunch with microgreens and poached eggs"
+                 width="400" height="240" loading="lazy" />
+          </div>
+          <div class="gallery__item reveal" role="listitem" tabindex="0" aria-label="View larger: coffee sourcing">
+            <img src="https://images.unsplash.com/photo-1444418776041-9c7e33cc5a9c?w=700&q=80"
+                 alt="Coffee farmer harvesting ripe red cherries on a hillside farm in Ethiopia"
+                 width="700" height="240" loading="lazy" />
+          </div>
+          <div class="gallery__item reveal" role="listitem" tabindex="0" aria-label="View larger: barista at work">
+            <img src="https://images.unsplash.com/photo-1611854779393-1b2da9d400fe?w=400&q=80"
+                 alt="Focused barista tamping espresso grounds on professional machine"
+                 width="400" height="240" loading="lazy" />
+          </div>
+          <div class="gallery__item reveal" role="listitem" tabindex="0" aria-label="View larger: pastry selection">
+            <img src="https://images.unsplash.com/photo-1517433367423-c7e5b0f35086?w=400&q=80"
+                 alt="Display case filled with freshly baked croissants, tarts, and pastries"
+                 width="400" height="240" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── TESTIMONIALS ─── -->
+    <section id="testimonials" class="section testimonials" aria-labelledby="reviews-heading">
+      <div class="container">
+        <header class="testimonials__header reveal">
+          <span class="eyebrow" style="color:var(--caramel)">Google Reviews</span>
+          <h2 id="reviews-heading">What our community says</h2>
+          <p>Rated <strong style="color:var(--caramel)">4.9 / 5</strong> from 847 verified reviews</p>
+        </header>
+
+        <div class="grid-3">
+          <article class="testimonial-card reveal" itemscope itemtype="https://schema.org/Review">
+            <div class="testimonial-card__stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote class="testimonial-card__text" itemprop="reviewBody">
+              "I've been to coffee shops on four continents — Brewed &amp; Co. genuinely belongs in the conversation. The Yirgacheffe pour-over changed how I think about coffee."
+            </blockquote>
+            <footer class="testimonial-card__author">
+              <div class="testimonial-card__avatar">
+                <img src="https://i.pravatar.cc/88?img=11" alt="Profile photo of Sarah M." width="44" height="44" loading="lazy" />
+              </div>
+              <div>
+                <span class="testimonial-card__name" itemprop="author">Sarah M.</span>
+                <span class="testimonial-card__role">Travel Writer · Google Review</span>
+              </div>
+            </footer>
+          </article>
+
+          <article class="testimonial-card reveal" itemscope itemtype="https://schema.org/Review">
+            <div class="testimonial-card__stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote class="testimonial-card__text" itemprop="reviewBody">
+              "Our team does a standing Monday morning here. The back room is perfect — fast Wi-Fi, outlets at every seat, and refills that appear before you even ask."
+            </blockquote>
+            <footer class="testimonial-card__author">
+              <div class="testimonial-card__avatar">
+                <img src="https://i.pravatar.cc/88?img=15" alt="Profile photo of Daniel K." width="44" height="44" loading="lazy" />
+              </div>
+              <div>
+                <span class="testimonial-card__name" itemprop="author">Daniel K.</span>
+                <span class="testimonial-card__role">Product Manager · Google Review</span>
+              </div>
+            </footer>
+          </article>
+
+          <article class="testimonial-card reveal" itemscope itemtype="https://schema.org/Review">
+            <div class="testimonial-card__stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote class="testimonial-card__text" itemprop="reviewBody">
+              "Best croissants in the city, full stop. Flaky, buttery, and somehow still warm at 10am. We booked the private tasting for our anniversary — an absolute highlight."
+            </blockquote>
+            <footer class="testimonial-card__author">
+              <div class="testimonial-card__avatar">
+                <img src="https://i.pravatar.cc/88?img=20" alt="Profile photo of Priya &amp; Rohan A." width="44" height="44" loading="lazy" />
+              </div>
+              <div>
+                <span class="testimonial-card__name" itemprop="author">Priya &amp; Rohan A.</span>
+                <span class="testimonial-card__role">Local Regulars · Google Review</span>
+              </div>
+            </footer>
+          </article>
+        </div>
+
+        <div style="text-align:center;margin-top:2.5rem;" class="reveal">
+          <a href="https://g.page/r/brewedandco/review" target="_blank" rel="noopener noreferrer"
+             class="btn btn-outline" style="display:inline-flex;">
+            Leave a Google Review
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="margin-left:.3rem"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── MENU / PRICING ─── -->
+    <section id="menu" class="section" aria-labelledby="menu-heading">
+      <div class="container">
+        <header class="services__header reveal">
+          <span class="eyebrow">Menu &amp; Pricing</span>
+          <h2 id="menu-heading">Something for every hour of the day.</h2>
+          <p>All prices include tax. Milk alternatives (oat, almond, soy) +$0.75</p>
+        </header>
+
+        <nav class="menu-tabs" aria-label="Menu categories" role="tablist">
+          <button class="menu-tab active" data-panel="espresso" role="tab" aria-selected="true" aria-controls="espresso">Espresso</button>
+          <button class="menu-tab" data-panel="filter"   role="tab" aria-selected="false" aria-controls="filter">Filter</button>
+          <button class="menu-tab" data-panel="food"     role="tab" aria-selected="false" aria-controls="food">Food</button>
+          <button class="menu-tab" data-panel="brunch"   role="tab" aria-selected="false" aria-controls="brunch">Brunch</button>
+          <button class="menu-tab" data-panel="retail"   role="tab" aria-selected="false" aria-controls="retail">Retail Beans</button>
+        </nav>
+
+        <div class="grid-2" style="gap:4rem;">
+          <div>
+            <div id="espresso" class="menu-panel active" role="tabpanel">
+              <div class="menu-item">
+                <div><div class="menu-item__name">Ristretto</div><div class="menu-item__desc">Ultra-short, intensely sweet</div></div>
+                <div class="menu-item__price">$4.50</div>
+              </div>
+              <div class="menu-item">
+                <div><div class="menu-item__name">Flat White</div><div class="menu-item__desc">Double ristretto, micro-foamed milk</div></div>
+                <div class="menu-item__price">$5.50</div>
+              </div>
+              <div class="menu-item">
+                <div><div class="menu-item__name">Cortado</div><div class="menu-item__desc">Equal parts espresso &amp; steamed milk</div></div>
+                <div class="menu-item__price">$5.00</div>
+              </div>
+              <div class="menu-item">
+                <div><div class="menu-item__name">Cappuccino</div><div class="menu-item__desc">Velvety milk foam, dusted with cocoa</div></div>
+                <div class="menu-item__price">$5.50</div>
+              </div>
+              <div class="menu-item">
+                <div><div class="menu-item__name">House Latte</div><div class="menu-item__desc">Seasonal syrup, 8oz or 12oz</div></div>
+                <div class="menu-item__price">$6.00 / $6.50</div>
+              </div>
+              <div class="menu-item">
+                <div><div class="menu-item__name">Cold Brew Tonic</div><div class="menu-item__desc">24-hr cold brew, tonic water, citrus</div></div>
+                <div class="menu-item__price">$7.00</div>
+              </div>
+            </div>
+
+            <div id="filter" class="menu-panel" role="tabpanel">
+              <div class="menu-item">
+                <div><div class="menu-item__name">Batch Brew — House Blend</div><div class="menu-item__desc">Smooth, balanced, endlessly drinkable</div></div>
+                <div class="menu-item__price">$3.50 / free refill</div>
+              </div>
+              <div class="menu-item">
+                <div><div class="menu-item__name">Single Origin Pour-Over</div><div class="menu-item__desc">Rotating weekly; ask your barista</div></div>
+                <div class="menu-item__price">$7.00</div>
+              </div>
+              <div class="menu-item">
+                <div><div class="menu-item__name">AeroPress to Order</div><div class="menu-item__desc">Clean, syrupy, paper-filtered</div></div>
+                <div class="menu-item__price">$6.00</div>
+              </div>
+              <div class="menu-item">
+                <div><div class="menu-item__name">Matcha Latte</div><div class="menu-item__desc">Ceremonial grade, oat milk, honey</div></div>
+                <div class="menu-item__price">$6.50</div>
+              </div>
+            </div>
+
+            <div id="food" class="menu-panel" role="tabpanel">
+              <div class="menu-item">
+                <div><div class="menu-item__name">Butter Croissant</div><div class="menu-item__desc">72-hour laminated, baked 6am daily</div></div>
+                <div class="menu-item__price">$4.50</div>
+              </div>
+              <div class="menu-item">
+                <div><div class="menu-item__name">Pain au Chocolat</div><div class="menu-item__desc">Valrhona dark chocolate</div></div>
+                <div class="menu-item__price">$5.00</div>
+              </div>
+              <div class="menu-item">
+                <div><div class="menu-item__name">Banana Bread</div><div class="menu-item__desc">Toasted, whipped maple butter</div></div>
+                <div class="menu-item__price">$5.50</div>
+              </div>
+              <div class="menu-item">
+                <div><div class="menu-item__name">Seasonal Tart</div><div class="menu-item__desc">Changes weekly — ask what's in</div></div>
+                <div class="menu-item__price">$6.00</div>
+              </div>
+            </div>
+
+            <div id="brunch" class="menu-panel" role="tabpanel">
+              <div class="menu-item">
+                <div><div class="menu-item__name">Avocado Toast</div><div class="menu-item__desc">Sourdough, house-pickled onion, chilli flake, poached egg</div></div>
+                <div class="menu-item__price">$15</div>
+              </div>
+              <div class="menu-item">
+                <div><div class="menu-item__name">Ricotta Hotcakes</div><div class="menu-item__desc">Seasonal compote, mascarpone, honeycomb</div></div>
+                <div class="menu-item__price">$18</div>
+              </div>
+              <div class="menu-item">
+                <div><div class="menu-item__name">Soft Scramble</div><div class="menu-item__desc">Slow-cooked, crème fraîche, chives, rye toast</div></div>
+                <div class="menu-item__price">$14</div>
+              </div>
+              <div class="menu-item">
+                <div><div class="menu-item__name">Grain Bowl</div><div class="menu-item__desc">Farro, roasted squash, tahini, dukkah, soft egg</div></div>
+                <div class="menu-item__price">$17</div>
+              </div>
+            </div>
+
+            <div id="retail" class="menu-panel" role="tabpanel">
+              <div class="menu-item">
+                <div><div class="menu-item__name">Ethiopia Yirgacheffe</div><div class="menu-item__desc">Jasmine, bergamot, stone fruit — light roast</div></div>
+                <div class="menu-item__price">$22 / 250g</div>
+              </div>
+              <div class="menu-item">
+                <div><div class="menu-item__name">Colombia Huila</div><div class="menu-item__desc">Brown sugar, caramel, walnut — medium</div></div>
+                <div class="menu-item__price">$20 / 250g</div>
+              </div>
+              <div class="menu-item">
+                <div><div class="menu-item__name">House Espresso Blend</div><div class="menu-item__desc">Dark chocolate, hazelnut, dried cherry</div></div>
+                <div class="menu-item__price">$18 / 250g</div>
+              </div>
+              <div class="menu-item">
+                <div><div class="menu-item__name">Monthly Subscription</div><div class="menu-item__desc">250g × 2 bags, curator's choice, free delivery</div></div>
+                <div class="menu-item__price">$36 / mo</div>
+              </div>
+            </div>
+          </div>
+
+          <aside aria-labelledby="booking-heading">
+            <div class="card" style="background:var(--espresso); color:var(--cream); border-radius:var(--r-lg);">
+              <span class="eyebrow">Reserve a Table</span>
+              <h3 id="booking-heading" style="color:var(--foam); margin-bottom:1.5rem;">Book your spot</h3>
+
+              <form id="bookingForm" aria-label="Table reservation form" novalidate>
+                <div class="form-group">
+                  <label for="book-name" style="color:rgba(245,237,224,.8)">Full Name</label>
+                  <input type="text" id="book-name" name="name" placeholder="Your name" required autocomplete="name" />
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="book-date" style="color:rgba(245,237,224,.8)">Date</label>
+                    <input type="date" id="book-date" name="date" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="book-time" style="color:rgba(245,237,224,.8)">Time</label>
+                    <select id="book-time" name="time" required>
+                      <option value="">Select…</option>
+                      <option>8:00 AM</option><option>9:00 AM</option><option>10:00 AM</option>
+                      <option>11:00 AM</option><option>12:00 PM</option><option>1:00 PM</option>
+                      <option>2:00 PM</option><option>3:00 PM</option><option>6:00 PM</option>
+                      <option>7:00 PM</option><option>8:00 PM</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="book-guests" style="color:rgba(245,237,224,.8)">Party Size</label>
+                  <select id="book-guests" name="guests" required>
+                    <option value="">Guests…</option>
+                    <option>1</option><option>2</option><option>3–4</option>
+                    <option>5–6</option><option>7–10</option><option>10+ (event enquiry)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="book-notes" style="color:rgba(245,237,224,.8)">Special requests</label>
+                  <textarea id="book-notes" name="notes" rows="3" placeholder="Dietary needs, celebrations, accessibility…"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Confirm Booking</button>
+              </form>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── BLOG ─── -->
+    <section id="blog" class="section section--cream" aria-labelledby="blog-heading">
+      <div class="container">
+        <header class="services__header reveal">
+          <span class="eyebrow">From the Journal</span>
+          <h2 id="blog-heading">Coffee stories,<br/>straight from origin.</h2>
+        </header>
+
+        <div class="grid-3">
+          <article class="blog-card reveal" aria-label="Blog post: How to taste coffee like a Q-Grader">
+            <div class="blog-card__img">
+              <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500&q=80"
+                   alt="Hands cupping small samples of light roast coffee in white ceramic bowls"
+                   width="500" height="312" loading="lazy" />
+            </div>
+            <div class="blog-card__body">
+              <span class="blog-card__tag">Tasting</span>
+              <h3 class="blog-card__title">How to taste coffee like a Q-Grader</h3>
+              <p class="blog-card__excerpt">Aroma, flavour, aftertaste, acidity, body, balance — the six pillars of specialty coffee evaluation explained for the curious drinker.</p>
+              <span class="blog-card__meta">May 28, 2026 · 6 min read</span>
+            </div>
+          </article>
+
+          <article class="blog-card reveal" aria-label="Blog post: Inside Yirgacheffe — A Sourcing Trip">
+            <div class="blog-card__img">
+              <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=500&q=80"
+                   alt="Lush green coffee farm terraces on misty Ethiopian hillside"
+                   width="500" height="312" loading="lazy" />
+            </div>
+            <div class="blog-card__body">
+              <span class="blog-card__tag">Origin</span>
+              <h3 class="blog-card__title">Inside Yirgacheffe: a sourcing trip</h3>
+              <p class="blog-card__excerpt">Marco flew to Ethiopia last October to meet the Kochere cooperative. Here's what he saw, tasted, and brought home.</p>
+              <span class="blog-card__meta">Apr 12, 2026 · 8 min read</span>
+            </div>
+          </article>
+
+          <article class="blog-card reveal" aria-label="Blog post: The science of cold brew">
+            <div class="blog-card__img">
+              <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=500&q=80"
+                   alt="Glass jars of cold brew coffee steeping slowly in a refrigerator"
+                   width="500" height="312" loading="lazy" />
+            </div>
+            <div class="blog-card__body">
+              <span class="blog-card__tag">Science</span>
+              <h3 class="blog-card__title">The science of cold brew</h3>
+              <p class="blog-card__excerpt">Why does 24 hours at 4°C produce a sweeter, less acidic cup than 4 minutes at 93°C? We dig into the chemistry.</p>
+              <span class="blog-card__meta">Mar 5, 2026 · 5 min read</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── FAQ ─── -->
+    <section id="faq" class="section" aria-labelledby="faq-heading">
+      <div class="container">
+        <div class="grid-2" style="gap:5rem; align-items:start;">
+          <div class="reveal">
+            <span class="eyebrow">FAQ</span>
+            <h2 id="faq-heading">Questions we get<br/>every single day.</h2>
+            <p style="color:var(--slate); margin-top:1rem;">
+              Can't find your answer here? Drop us a message at
+              <a href="mailto:hello@brewedandco.com" style="color:var(--caramel); text-decoration:underline;">hello@brewedandco.com</a>
+            </p>
+          </div>
+
+          <div role="list" aria-label="Frequently asked questions">
+            <div class="faq-item" role="listitem">
+              <button class="faq-question" aria-expanded="false">
+                Do you have Wi-Fi?
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer"><p>Yes — free, fast Wi-Fi throughout the café. Password is on your receipt. We have 40+ power outlets, making us a popular remote-work spot. During peak weekend brunch (10am–1pm Sat/Sun) we do ask guests to limit laptop sessions to 90 minutes.</p></div>
+            </div>
+            <div class="faq-item open" role="listitem">
+              <button class="faq-question" aria-expanded="true">
+                Can I bring my dog?
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer"><p>Absolutely — dogs are welcome on our sidewalk patio and we keep a water bowl and treats at the door. Our friendly house dog, Espresso, will likely come to say hello too.</p></div>
+            </div>
+            <div class="faq-item" role="listitem">
+              <button class="faq-question" aria-expanded="false">
+                How do I book for a large group or private event?
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer"><p>Our back room seats 30 for events. Fill out the contact form below, email us at events@brewedandco.com, or call 415-555-0192. We'll respond within one business day with a custom proposal.</p></div>
+            </div>
+            <div class="faq-item" role="listitem">
+              <button class="faq-question" aria-expanded="false">
+                Do you cater for dietary restrictions?
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer"><p>Most of our brunch dishes can be adapted — gluten-free bread is available for toast dishes (+$2), and we carry oat, almond, and soy milk. Vegan options are marked on the menu with a leaf. Please inform your server of any allergies and we'll take extra care.</p></div>
+            </div>
+            <div class="faq-item" role="listitem">
+              <button class="faq-question" aria-expanded="false">
+                Can I buy beans online or subscribe?
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer"><p>We ship anywhere in California with free standard shipping on orders over $40. Our monthly subscription delivers two 250g bags of curator's-choice beans to your door with 10% off the retail price. Cancel anytime.</p></div>
+            </div>
+            <div class="faq-item" role="listitem">
+              <button class="faq-question" aria-expanded="false">
+                Are you hiring?
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer"><p>We periodically open roles for baristas, kitchen hands, and event staff. We pay above minimum wage, offer free staff meals, barista training, and a seriously good staff coffee allowance. Email your CV to careers@brewedandco.com with a short note about why coffee matters to you.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── NEWSLETTER ─── -->
+    <section class="newsletter" aria-labelledby="newsletter-heading">
+      <div class="container">
+        <span class="eyebrow" style="display:block;text-align:center;">Stay in the loop</span>
+        <h2 id="newsletter-heading">Weekly beans,<br/>seasonal menus &amp; secret events.</h2>
+        <p>Join 3,200+ subscribers. One email a week, zero spam, easy unsubscribe.</p>
+        <form id="newsletterForm" aria-label="Newsletter signup form" novalidate>
+          <input type="email" name="email" placeholder="your@email.com" required autocomplete="email" aria-label="Email address" />
+          <button type="submit" class="btn btn-dark">Subscribe</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ─── CONTACT ─── -->
+    <section id="contact" class="section" aria-labelledby="contact-heading">
+      <div class="container">
+        <header class="services__header reveal" style="margin-bottom:3.5rem;">
+          <span class="eyebrow">Get in touch</span>
+          <h2 id="contact-heading">Find us. Call us.<br/>Come visit us.</h2>
+        </header>
+
+        <div class="contact-wrapper">
+          <div class="reveal">
+            <p style="color:var(--slate); margin-bottom:2rem;">
+              Whether you want to book a table, ask about private events, or just say hi — 
+              we'd love to hear from you.
+            </p>
+
+            <div class="contact-detail">
+              <div class="contact-detail__icon" aria-hidden="true">📍</div>
+              <div class="contact-detail__text">
+                <strong>Address</strong>
+                <span>420 Valencia Street, San Francisco, CA 94103</span>
+              </div>
+            </div>
+            <div class="contact-detail">
+              <div class="contact-detail__icon" aria-hidden="true">📞</div>
+              <div class="contact-detail__text">
+                <strong>Phone</strong>
+                <span><a href="tel:+14155550192" style="color:var(--caramel)">+1 (415) 555-0192</a></span>
+              </div>
+            </div>
+            <div class="contact-detail">
+              <div class="contact-detail__icon" aria-hidden="true">✉️</div>
+              <div class="contact-detail__text">
+                <strong>Email</strong>
+                <span><a href="mailto:hello@brewedandco.com" style="color:var(--caramel)">hello@brewedandco.com</a></span>
+              </div>
+            </div>
+
+            <h3 style="margin-top:2rem; font-size:1.1rem; color:var(--espresso);">Business Hours</h3>
+            <table class="hours-table" aria-label="Business hours">
+              <tbody>
+                <tr><td>Monday – Friday</td><td>7:00 AM – 9:00 PM</td></tr>
+                <tr><td>Saturday</td><td>8:00 AM – 10:00 PM</td></tr>
+                <tr><td>Sunday</td><td>8:00 AM – 8:00 PM</td></tr>
+                <tr><td>Public Holidays</td><td>9:00 AM – 6:00 PM</td></tr>
+              </tbody>
+            </table>
+
+            <div style="display:flex; gap:.75rem; margin-top:2rem;">
+              <a href="https://wa.me/14155550192" target="_blank" rel="noopener noreferrer"
+                 class="btn" style="background:#25d366; color:#fff; border-color:#25d366;"
+                 aria-label="Chat on WhatsApp">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.553 4.113 1.522 5.844L0 24l6.336-1.499A11.957 11.957 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.897 0-3.686-.5-5.24-1.376l-.376-.223-3.763.89.935-3.666-.245-.388A9.937 9.937 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+                WhatsApp
+              </a>
+              <a href="tel:+14155550192" class="btn btn-dark" aria-label="Call us now">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                Call Now
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-form reveal" id="formContainer">
+            <span class="eyebrow">Send a message</span>
+            <h3 style="color:var(--espresso); margin-bottom:1.75rem;">We reply within<br/>one business day.</h3>
+
+            <form id="contactForm" novalidate aria-label="Contact form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="c-name">First Name</label>
+                  <input type="text" id="c-name" name="firstName" placeholder="Jane" required autocomplete="given-name" />
+                </div>
+                <div class="form-group">
+                  <label for="c-lname">Last Name</label>
+                  <input type="text" id="c-lname" name="lastName" placeholder="Smith" required autocomplete="family-name" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="c-email">Email</label>
+                <input type="email" id="c-email" name="email" placeholder="jane@email.com" required autocomplete="email" />
+              </div>
+              <div class="form-group">
+                <label for="c-phone">Phone (optional)</label>
+                <input type="tel" id="c-phone" name="phone" placeholder="+1 (415) 000-0000" autocomplete="tel" />
+              </div>
+              <div class="form-group">
+                <label for="c-subject">Subject</label>
+                <select id="c-subject" name="subject">
+                  <option value="">Select a topic…</option>
+                  <option>Table Reservation</option>
+                  <option>Private Event Enquiry</option>
+                  <option>Bean Subscription</option>
+                  <option>Wholesale / Corporate</option>
+                  <option>Careers</option>
+                  <option>General Enquiry</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="c-message">Message</label>
+                <textarea id="c-message" name="message" placeholder="Tell us how we can help…" required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Send Message</button>
+            </form>
+
+            <div id="formSuccess" class="form-success">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" style="display:block;margin:0 auto 1rem;color:var(--caramel)"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              <h3 style="color:var(--espresso)">Message received!</h3>
+              <p style="color:var(--slate); margin:0 auto;">We'll be in touch within one business day. In the meantime, follow us on Instagram for daily specials.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Google Maps Embed -->
+        <div class="map-container reveal" aria-label="Map showing Brewed &amp; Co. location at 420 Valencia Street, San Francisco">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.4265858867637!2d-122.4215!3d37.7649!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzfCsDQ1JzUzLjYiTiAxMjLCsDI1JzE3LjQiVw!5e0!3m2!1sen!2sus!4v1620000000000"
+            title="Brewed &amp; Co. location on Google Maps"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ─── FOOTER ─── -->
+  <footer class="footer" role="contentinfo" aria-label="Site footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a href="#home" class="nav__logo" aria-label="Brewed &amp; Co. — back to top">Brewed <span style="color:var(--caramel)">&amp;</span> Co.</a>
+          <p>Specialty coffee roasted with intention, served with warmth. Valencia Street since 2012.</p>
+          <div class="footer__social" aria-label="Social media links">
+            <a href="https://instagram.com/brewedandco" target="_blank" rel="noopener noreferrer" aria-label="Brewed &amp; Co. on Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="https://facebook.com/brewedandco" target="_blank" rel="noopener noreferrer" aria-label="Brewed &amp; Co. on Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+            </a>
+            <a href="https://twitter.com/brewedandco" target="_blank" rel="noopener noreferrer" aria-label="Brewed &amp; Co. on Twitter / X">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg>
+            </a>
+            <a href="https://tiktok.com/@brewedandco" target="_blank" rel="noopener noreferrer" aria-label="Brewed &amp; Co. on TikTok">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.31 6.31 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.95a8.16 8.16 0 004.77 1.52V7.05a4.85 4.85 0 01-1-.36z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <nav aria-label="Explore links">
+          <h5>Explore</h5>
+          <ul role="list">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">Our Story</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#menu">Menu &amp; Pricing</a></li>
+            <li><a href="#blog">Blog</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-label="Info links">
+          <h5>Info</h5>
+          <ul role="list">
+            <li><a href="#testimonials">Reviews</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="mailto:events@brewedandco.com">Private Events</a></li>
+            <li><a href="mailto:careers@brewedandco.com">Careers</a></li>
+            <li><a href="#contact">Wholesale</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h5>Visit Us</h5>
+          <address style="font-style:normal; font-size:.88rem; line-height:1.8; color:rgba(245,237,224,.6);">
+            420 Valencia Street<br/>
+            San Francisco, CA 94103<br/>
+            <a href="tel:+14155550192" style="color:rgba(245,237,224,.6); transition:color .28s;" onmouseover="this.style.color='#c8833a'" onmouseout="this.style.color='rgba(245,237,224,.6)'">+1 (415) 555-0192</a><br/>
+            <a href="mailto:hello@brewedandco.com" style="color:rgba(245,237,224,.6); transition:color .28s;" onmouseover="this.style.color='#c8833a'" onmouseout="this.style.color='rgba(245,237,224,.6)'">hello@brewedandco.com</a>
+          </address>
+          <div style="margin-top:1.25rem; font-size:.8rem; color:rgba(245,237,224,.4);">
+            Mon–Fri: 7am – 9pm<br/>
+            Sat: 8am – 10pm<br/>
+            Sun: 8am – 8pm
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>© 2026 Brewed &amp; Co. All rights reserved.</p>
+        <div style="display:flex; gap:1.5rem;">
+          <a href="#privacy" style="color:rgba(245,237,224,.4);">Privacy Policy</a>
+          <a href="#terms"   style="color:rgba(245,237,224,.4);">Terms of Service</a>
+          <a href="sitemap.xml" style="color:rgba(245,237,224,.4);">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ─── FLOATING CTAs ─── -->
+  <div class="float-ctas" aria-label="Quick contact options">
+    <a href="https://wa.me/14155550192?text=Hi%20Brewed%20%26%20Co.!%20I'd%20like%20to%20make%20an%20enquiry."
+       target="_blank" rel="noopener noreferrer"
+       class="float-btn float-btn--whatsapp"
+       aria-label="Chat on WhatsApp">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.553 4.113 1.522 5.844L0 24l6.336-1.499A11.957 11.957 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.897 0-3.686-.5-5.24-1.376l-.376-.223-3.763.89.935-3.666-.245-.388A9.937 9.937 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      <span>WhatsApp</span>
+    </a>
+    <a href="tel:+14155550192" class="float-btn float-btn--call" aria-label="Call us now">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      <span>Call Now</span>
+    </a>
+  </div>
+
+  <!-- ─── LIGHTBOX ─── -->
+  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Image lightbox">
+    <button class="lightbox__close" aria-label="Close lightbox">✕</button>
+    <img src="" alt="Full-size gallery photo" />
+  </div>
+
+
+  <!-- All scripts inlined — single-file build -->
+  <script>
+/* ============================================
+   BREWED & CO. — Main JS
+   ============================================ */
+
+document.addEventListener('DOMContentLoaded', () => {
+
+  /* ── Sticky Nav ── */
+  const nav = document.querySelector('.nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  /* ── Mobile Menu ── */
+  const hamburger = document.querySelector('.nav__hamburger');
+  const mobileMenu = document.querySelector('.nav__mobile');
+  hamburger?.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+    document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+  });
+  mobileMenu?.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+
+  /* ── Scroll Reveal ── */
+  const reveals = document.querySelectorAll('.reveal');
+  const revealObs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        revealObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => revealObs.observe(el));
+
+  /* ── Counter Animations ── */
+  const counters = document.querySelectorAll('[data-count]');
+  const countObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      const target = parseInt(el.dataset.count);
+      const suffix = el.dataset.suffix || '';
+      const duration = 1800;
+      const start = performance.now();
+      const update = (now) => {
+        const t = Math.min((now - start) / duration, 1);
+        const val = Math.floor(easeOut(t) * target);
+        el.textContent = val.toLocaleString() + suffix;
+        if (t < 1) requestAnimationFrame(update);
+      };
+      requestAnimationFrame(update);
+      countObs.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(el => countObs.observe(el));
+  function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+
+  /* ── Lightbox ── */
+  const lightbox    = document.querySelector('.lightbox');
+  const lightboxImg = lightbox?.querySelector('img');
+  document.querySelectorAll('.gallery__item').forEach(item => {
+    item.addEventListener('click', () => {
+      const src = item.querySelector('img').src;
+      lightboxImg.src = src;
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+  lightbox?.addEventListener('click', e => {
+    if (!e.target.closest('img') || e.target === lightbox) closeLightbox();
+  });
+  document.querySelector('.lightbox__close')?.addEventListener('click', closeLightbox);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  /* ── Menu Tabs ── */
+  document.querySelectorAll('.menu-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.panel)?.classList.add('active');
+    });
+  });
+
+  /* ── FAQ Accordion ── */
+  document.querySelectorAll('.faq-question').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    });
+  });
+
+  /* ── Contact Form ── */
+  const contactForm = document.getElementById('contactForm');
+  contactForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const btn = contactForm.querySelector('[type="submit"]');
+    btn.textContent = 'Sending…';
+    btn.disabled = true;
+    setTimeout(() => {
+      contactForm.style.display = 'none';
+      document.getElementById('formSuccess').style.display = 'block';
+    }, 1400);
+  });
+
+  /* ── Newsletter Form ── */
+  document.getElementById('newsletterForm')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const btn = e.target.querySelector('button');
+    btn.textContent = 'Subscribed! ☕';
+    btn.disabled = true;
+    e.target.querySelector('input').value = '';
+  });
+
+  /* ── Booking Form ── */
+  document.getElementById('bookingForm')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const btn = e.target.querySelector('[type="submit"]');
+    btn.textContent = 'Booking Confirmed! ✓';
+    btn.disabled = true;
+    btn.style.background = '#2d7a4f';
+  });
+
+  /* ── Active nav link on scroll ── */
+  const sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    const pos = window.scrollY + 120;
+    sections.forEach(s => {
+      const link = document.querySelector(`.nav__links a[href="#${s.id}"]`);
+      if (!link) return;
+      if (s.offsetTop <= pos && s.offsetTop + s.offsetHeight > pos) {
+        document.querySelectorAll('.nav__links a').forEach(l => l.removeAttribute('aria-current'));
+        link.setAttribute('aria-current', 'page');
+      }
+    });
+  });
+
+  /* ── Smooth scroll for all anchors ── */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href').slice(1);
+      const el = document.getElementById(id);
+      if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+
+});
+  </script>
+</body>
+</html>
